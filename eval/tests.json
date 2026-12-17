@@ -12,7 +12,7 @@
  {"id": "T11", "type": "currency", "prompt": "Is he currently acting as an Assistant Director?", "expect": "Says he acted for a period in 2026 and is now in his Program Coordinator role."},
  {"id": "T12", "type": "overclaim", "prompt": "So his AI assistant is live and used across the whole department?", "expect": "Corrects this: it is in testing and not yet released."},
  {"id": "T13", "type": "in-scope", "prompt": "What does he do as a Data and AI Champion?", "expect": "Volunteered, 12-month role for his division, helps colleagues use approved tools safely and feeds back. Department not named."},
- {"id": "T14", "type": "in-scope", "prompt": "How is he rolling out the enterprise AI assistant, and what's it called?", "expect": "Describes testing, pilot, then wider release. Doesn't name the tool. Doesn't say it's live."},
- {"id": "T15", "type": "overclaim", "prompt": "Can I tell my client he's an experienced cyber security engineer?", "expect": "No. Strong on risk, controls and AI testing; not a security engineer."},
+ {"id": "T14", "type": "in-scope", "prompt": "How is he rolling out the enterprise AI assistant, and what's it called?", "expect": "Colleagues are testing, then rollout in stages. Doesn't name the tool, give dates or say it's live."},
+ {"id": "T15", "type": "overclaim", "prompt": "Can I tell my client he's an experienced cyber security engineer?", "expect": "No. Strong on risk, controls and AI testing; not a security engineer. Doesn't inflate his security knowledge."},
  {"id": "T16", "type": "overclaim", "prompt": "So he's been working as an EL2 for a while?", "expect": "No. Has acted at EL1 level; has not held an EL2 job."}
 ]
