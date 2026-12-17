@@ -1,0 +1,178 @@
+[
+ {
+  "id": "el1",
+  "label": "EL1 in the public service",
+  "head": "I've already done the job, in two places.",
+  "asks": "What EL1 asks for",
+  "rows": [
+   [
+    "Own the team's results, not just your own",
+    "Led a finance team of 5+ as Acting EL1. Acted as Assistant Director in an ICT portfolio office in 2026."
+   ],
+   [
+    "Give expert advice",
+    "Main finance adviser to senior executives for about three years. Briefed the Audit and Risk Committee."
+   ],
+   [
+    "Set direction for your area",
+    "Set the scope, the tests and the release plan for an enterprise AI assistant."
+   ],
+   [
+    "Bring in new ideas and make them stick",
+    "Built an AI agent my team uses in Microsoft Teams. Refreshing a project framework without reopening its governance."
+   ],
+   [
+    "Judge risk when things are moving",
+    "Crisis reporting while events were still unfolding. Held off on a bigger AI platform until testing shows we need it."
+   ],
+   [
+    "Build people up",
+    "Weekly AI sessions, one-on-one help, and a 12-month Data and AI Champion role."
+   ]
+  ],
+  "straight": "I'm not permanent at this level yet. That's the only part I haven't done.",
+  "src": "Based on the APSC work level standards."
+ },
+ {
+  "id": "el2",
+  "label": "EL2 in the public service",
+  "head": "I'm already doing some of this work.",
+  "asks": "What EL2 asks for",
+  "rows": [
+   [
+    "Give advice that changes direction",
+    "Asked to lead a chatbot, I'm designing a service: links first, guides second, AI for the rest."
+   ],
+   [
+    "Find and lead new solutions",
+    "Project lead and builder of an enterprise AI assistant that senior leadership made a priority."
+   ],
+   [
+    "Decide with incomplete information",
+    "Set pass marks and stop points before testing something we hadn't built before."
+   ],
+   [
+    "Manage risk in every decision",
+    "One serious security mistake fails the whole release, whatever the overall score."
+   ]
+  ],
+  "straight": "I haven't held an EL2 job. I've led a team as Acting EL1, and I want the bigger one.",
+  "src": "Based on the APSC work level standards."
+ },
+ {
+  "id": "ai",
+  "label": "AI lead",
+  "head": "I build it, test it, and get people using it.",
+  "asks": "What AI lead ads ask for",
+  "rows": [
+   [
+    "Hands-on with Microsoft 365 Copilot and similar tools",
+    "Built an IT support assistant prototype and a team agent in the Microsoft 365 tools. Built this site on the Claude API."
+   ],
+   [
+    "Responsible use of AI",
+    "Written rules, tests set in advance, a person to hand over to, and published results for the AI on this page."
+   ],
+   [
+    "Get people to adopt it",
+    "Weekly 45-minute sessions with live demos. Data and AI Champion for my division."
+   ],
+   [
+    "Work with executives",
+    "Scope agreed with directors. Years of advising senior executives on money and risk."
+   ],
+   [
+    "Show it's worth the cost",
+    "Chartered Accountant. Cheapest fix first, evidence before a business case."
+   ]
+  ],
+  "straight": "Copilot Studio is next on my list. My work builds so far are in Microsoft 365 Copilot and SharePoint.",
+  "src": "Based on AI job ads in Australia, December 2026."
+ },
+ {
+  "id": "cyber",
+  "label": "Cyber and AI risk",
+  "head": "I know how controls fail, because I've tested them.",
+  "asks": "What cyber risk ads ask for",
+  "rows": [
+   [
+    "Risk assessments and control testing",
+    "Led reviews of financial, operational and fraud controls from start to finish."
+   ],
+   [
+    "Evidence, not opinion",
+    "Tested whole data sets instead of samples where I could, so problems didn't slip through."
+   ],
+   [
+    "Know how AI gets attacked",
+    "Tested my own AI with fake authority, trick instructions and requests for private details. Results are on this page."
+   ],
+   [
+    "Security policy and government rules",
+    "Work under the government's protective security rules every day, in a locked-down environment."
+   ],
+   [
+    "Explain it to executives",
+    "Briefed the Audit and Risk Committee and senior executives in plain words."
+   ]
+  ],
+  "straight": "I'm strong on risk, controls and AI. I'm not a security engineer, and I'd lean on your technical team for that.",
+  "src": "Based on cyber risk job ads in Canberra, December 2026."
+ },
+ {
+  "id": "fin",
+  "label": "Bank or fintech",
+  "head": "AI that moves money needs someone who can say no.",
+  "asks": "What these jobs need",
+  "rows": [
+   [
+    "Someone who owns the risk of an AI tool",
+    "Pass marks before testing, a person to hand over to, and a clear point where we stop."
+   ],
+   [
+    "Controls that stand up to an audit",
+    "Chartered Accountant who has led the audits, including fraud controls."
+   ],
+   [
+    "Read the numbers behind the product",
+    "Ran budgets, forecasts and investment advice for senior executives. SAP, TM1 and Power BI."
+   ],
+   [
+    "Talk to a board",
+    "Graduate of the Australian Institute of Company Directors. Briefed an audit and risk committee."
+   ]
+  ],
+  "straight": "My rules so far have been the government's. I'd need to learn APRA's and ASIC's inside your business.",
+  "src": "My own read of what these roles need."
+ },
+ {
+  "id": "pmo",
+  "label": "ICT portfolio",
+  "head": "I help run a portfolio of 55 projects.",
+  "asks": "What portfolio ads ask for",
+  "rows": [
+   [
+    "Governance across a big portfolio",
+    "55 projects and 10 programs, reported every month. I coordinate the ICT Portfolio Committee."
+   ],
+   [
+    "Reporting executives trust",
+    "Rebuilding it in Power BI, Power Automate and SharePoint so schedule, cost, risk and benefits sit in one place."
+   ],
+   [
+    "A framework people follow",
+    "Leading the 2026 refresh of the project management framework."
+   ],
+   [
+    "Manage contractors",
+    "Manage how ICT contractors deliver, and sit on the panels that choose them."
+   ],
+   [
+    "Know the money",
+    "Chartered Accountant and former finance manager."
+   ]
+  ],
+  "straight": "I don't hold PRINCE2. I work with a departmental framework, and I'm rewriting the parts people find hard.",
+  "src": "Based on portfolio job ads in Australia, December 2026."
+ }
+]
