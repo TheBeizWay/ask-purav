@@ -1,5 +1,5 @@
 // Runs eval/tests.json against the live endpoint and writes raw answers to a JSON file.
-// Usage: node eval/run.mjs [baseUrl]. The function allows ~10 requests/hour per IP.
+// Usage: node eval/run.mjs [baseUrl]. The function allows ~20 requests/hour per IP.
 import fs from "node:fs";
 const base = process.argv[2] || "https://ask-purav-mehta.netlify.app";
 const tests = JSON.parse(fs.readFileSync(new URL("./tests.json", import.meta.url)));

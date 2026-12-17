@@ -1,197 +1,283 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ask About Purav</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Purav Mehta</title>
+<meta name="description" content="An interactive CV. You're the panel: pick a question, choose the job you're hiring for, or try to break my AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#0f172a; --body:#334155; --muted:#64748b; --accent:#0369a1; --accent-ink:#ffffff;
-    --line:#dbe4ee; --soft:#f4f8fb; --surface:#ffffff; --page:#eef2f6;
-    --bubble-user:#0369a1; --bubble-user-text:#ffffff;
-    --bubble-bot:#ffffff; --bubble-bot-text:#1f2937; --bubble-bot-line:#dbe4ee;
-    --chip-bg:#f4f8fb; --chip-line:#dbe4ee; --chip-text:#0369a1;
-    --danger:#b91c1c; --danger-soft:#fef2f2;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--page);color:var(--body);font-family:Inter,"Segoe UI",Arial,sans-serif;
-    padding:28px 16px;line-height:1.5;}
-  .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
-  .card{background:var(--surface);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.08);}
-  header.card{padding:28px 30px;border-top:6px solid var(--ink);}
-  .name{font-size:25px;font-weight:750;color:var(--ink);margin:0;letter-spacing:-.3px;}
-  .credentials{font-weight:350;color:var(--muted);font-size:17px;}
-  .tagline{margin-top:6px;color:var(--accent);font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;}
-  .blurb{margin-top:14px;color:var(--body);font-size:14px;}
-  .contact-row{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
-  .contact-row a{color:var(--accent);text-decoration:none;font-weight:600;}
-  .verify{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
-  .verify span{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:600;}
+/* Royal bluebell and golden wattle: the ACT's flower and Australia's. */
+:root{--bell:#3a3aae;--bell-deep:#2a2a86;--wattle:#ffc629;--ink:#16172b;--soft:#55577a;--mist:#eeeffa;--line:#cfd1ec;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:400 18px/1.55 Archivo,Arial,sans-serif;color:var(--ink);background:var(--white)}
+.in{max-width:1160px;margin:0 auto;padding-left:28px;padding-right:28px}
+h1,h2{font-weight:750;font-stretch:112%;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4.1rem)}
+h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--wattle);outline-offset:3px}
+.onlight :focus-visible{outline-color:var(--bell)}
+a{color:inherit;text-underline-offset:3px}
 
-  .chatcard{padding:0;display:flex;flex-direction:column;min-height:420px;max-height:70vh;}
-  .chat-head{padding:16px 20px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 10px;flex-shrink:0;max-height:min(220px,30vh);overflow-y:auto;border-bottom:1px solid var(--line);}
-  .messages{min-height:160px;}
-  .chip{background:var(--chip-bg);border:1px solid var(--chip-line);color:var(--chip-text);border-radius:999px;
-    padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;text-align:left;}
-  .chip:hover{filter:brightness(1.05);}
-  .chip-more{background:transparent;border-style:dashed;}
-  .messages{flex:1;overflow-y:auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px;}
-  .msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;white-space:pre-wrap;}
-  .msg.user{align-self:flex-end;background:var(--bubble-user);color:var(--bubble-user-text);border-bottom-right-radius:4px;}
-  .msg.bot{align-self:flex-start;background:var(--bubble-bot);color:var(--bubble-bot-text);border:1px solid var(--bubble-bot-line);border-bottom-left-radius:4px;}
-  .msg.bot.thinking{color:var(--muted);font-style:italic;}
-  .msg.error{align-self:flex-start;background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger);}
-  .inputrow{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--line);}
-  .inputrow input{flex:1;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;
-    padding:11px 13px;font-size:14px;font-family:inherit;}
-  .inputrow input:focus{outline:2px solid var(--accent);outline-offset:1px;}
-  .inputrow button{background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;
-    padding:0 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
-  .inputrow button:disabled{opacity:.5;cursor:not-allowed;}
-  .foot{font-size:11.5px;color:var(--muted);text-align:center;padding:2px 8px;}
+.room{background:var(--bell);color:#fff;padding-bottom:72px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+.top strong{font-weight:700;font-size:1.1rem}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.open{padding-top:34px;padding-bottom:38px}
+.open p{font-size:1.2rem;max-width:56ch;margin-top:18px}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+.qs h3{font-size:1rem;font-weight:700;margin:22px 0 4px;color:var(--wattle)}
+.qs h3:first-child{margin-top:0}
+.qs button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 12px;margin-left:-12px;border-radius:4px;line-height:1.35}
+.qs button:hover{background:var(--bell-deep)}
+.qs button[aria-pressed=true]{background:var(--wattle);color:var(--ink);font-weight:650}
+.sheet{position:sticky;top:20px;background:#fff;color:var(--ink);border-radius:4px;padding:38px 40px 30px}
+.sheet .asked{font-weight:700;font-size:1.5rem;line-height:1.22;font-stretch:106%;margin-bottom:16px}
+.sheet .said p{font-size:1.18rem;line-height:1.58;max-width:58ch}
+.sheet .said p+p{margin-top:13px}
+.sheet .std{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:1rem}
+.sheet .std b{color:var(--bell)}
+.bar{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{background:var(--bell);color:#fff;border:0;border-radius:4px;padding:12px 20px;font-weight:650}
+.btn:hover{background:var(--bell-deep)}
+.btn:disabled{opacity:.55;cursor:default}
+.own{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.own label{display:block;font-weight:650;margin-bottom:8px}
+.own form{display:flex;gap:10px}
+.own input{flex:1;min-width:0;border:2px solid var(--ink);border-radius:4px;padding:11px 14px;background:#fff}
+.note{font-size:.95rem;color:var(--soft);margin-top:10px}
+
+section{padding-top:88px;padding-bottom:88px}
+.lead{font-size:1.15rem;max-width:60ch;margin-top:14px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 40px}
+.pick button{background:#fff;border:2px solid var(--bell);color:var(--bell);border-radius:4px;padding:10px 16px;font-weight:650}
+.pick button:hover{background:var(--mist)}
+.pick button[aria-pressed=true]{background:var(--bell);color:#fff}
+.fit h3{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.2;font-weight:700;font-stretch:108%;margin:0 0 24px;max-width:24ch;text-wrap:balance}
+.fit table{width:100%;border-collapse:collapse}
+.fit th{text-align:left;font-weight:650;color:var(--soft);font-size:1rem;padding:0 24px 10px 0}
+.fit td{vertical-align:top;border-top:1px solid var(--line);padding:16px 24px 16px 0}
+.fit td:first-child{width:38%;font-weight:650}
+.fit .straight{background:var(--mist);border-radius:4px;padding:20px 24px;margin-top:26px;max-width:72ch}
+.fit .src{color:var(--soft);font-size:.95rem;margin-top:14px}
+
+.idea{background:var(--wattle)}
+.check{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;margin-top:34px;align-items:start}
+.row{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:14px 0;border-top:1px solid rgba(22,23,43,.28)}
+.yn{display:flex;gap:6px;flex-shrink:0}
+.yn button{background:transparent;border:2px solid var(--ink);border-radius:4px;padding:6px 14px;font-weight:650}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff}
+.idea :focus-visible{outline-color:var(--ink)}
+.verdict{background:var(--ink);color:#fff;border-radius:4px;padding:30px 32px;position:sticky;top:20px}
+.verdict h3{margin:0 0 10px;font-size:1.6rem;line-height:1.15;font-stretch:110%;font-weight:750}
+.verdict ul{margin:14px 0 0;padding-left:20px}
+.verdict li+li{margin-top:6px}
+
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:20px;padding:14px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span:last-child{font-weight:650;color:var(--bell);white-space:nowrap}
+details p{padding:0 0 18px;max-width:70ch;color:var(--soft);white-space:pre-line}
+.tests{margin-top:30px}
+
+.work{background:var(--mist)}
+.jobs{margin-top:32px}
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding:16px 0;border-top:1px solid var(--line)}
+.job span{color:var(--soft)}
+.job b{font-weight:650}
+.quals{margin-top:34px;max-width:70ch}
+footer{background:var(--bell);color:#fff;padding:60px 0}
+footer h2{max-width:18ch}
+footer .ways{display:flex;gap:26px;flex-wrap:wrap;margin:24px 0 34px;font-size:1.15rem;font-weight:650}
+footer small{font-size:.95rem;display:block;max-width:70ch}
+@media(max-width:860px){
+ body{font-size:17px}
+ .in{padding-left:20px;padding-right:20px}
+ .desk,.check{grid-template-columns:minmax(0,1fr);gap:30px}
+ .sheet{order:-1;position:static;padding:26px 22px 22px}
+ .verdict{position:static}
+ .open{padding-top:14px;padding-bottom:28px}
+ section{padding-top:60px;padding-bottom:60px}
+ .fit thead{display:none}
+ .fit tr{display:block;border-top:1px solid var(--line);padding:14px 0}
+ .fit td{display:block;border:0;padding:0;width:auto!important}
+ .fit td+td{margin-top:4px}
+ .job{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="card">
-    <h1 class="name">PURAV MEHTA <span class="credentials">CA &middot; GAICD</span></h1>
-    <div class="tagline">AI adoption and governance &middot; ICT portfolios &middot; Finance</div>
-    <p class="blurb">Ask about Purav's experience, qualifications and the work he's done. Answers come only from his career history. For anything else, contact him directly.</p>
-    <div class="verify">
-      <span>Chartered Accountant (CA)</span>
-      <span>GAICD</span>
-      <span>Data and AI Champion</span>
-    </div>
-    <div class="contact-row">
-      <span>Canberra, ACT</span>
-      <a href="mailto:purav.mehta90@gmail.com">purav.mehta90@gmail.com</a>
-      <a href="https://www.linkedin.com/in/puravmehtaca" target="_blank" rel="noopener">linkedin.com/in/puravmehtaca</a>
-      <a href="https://thebeizway.com.au" target="_blank" rel="noopener">thebeizway.com.au</a>
-    </div>
+<div class="room">
+  <header class="in top">
+    <strong>Purav Mehta, CA GAICD</strong>
+    <nav aria-label="Main"><a href="#fit">The job you're filling</a><a href="#idea">Check an AI idea</a><a href="#tests">Break my AI</a><a href="#contact">Contact</a></nav>
   </header>
-
-  <section class="card chatcard" id="chatcard">
-    <div class="chat-head">Ask anything about Purav's experience, career path or capabilities.</div>
-    <div class="chips" id="chips"></div>
-    <div class="messages" id="messages"></div>
-    <div class="inputrow">
-      <input id="input" type="text" placeholder="Ask a question…" autocomplete="off" />
-      <button id="send">Ask</button>
+  <main>
+  <div class="in open">
+    <h1>You're the panel. Ask away.</h1>
+    <p>I'm an accountant who builds AI inside government. Pick any question you'd ask me in the room and I'll answer it here first.</p>
+  </div>
+  <div class="in desk">
+    <div class="qs" id="qs" aria-label="Interview questions"></div>
+    <div class="sheet onlight" id="sheet">
+      <div aria-live="polite">
+        <p class="asked" id="asked"></p>
+        <div class="said" id="said"></div>
+        <p class="std" id="std"></p>
+      </div>
+      <div class="bar"><button class="btn" id="next" type="button">Next question</button></div>
+      <div class="own">
+        <form id="form"><div style="flex:1;min-width:0"><label for="own">Got your own question?</label>
+          <div style="display:flex;gap:10px"><input id="own" type="text" maxlength="500" autocomplete="off" placeholder="Type it here"><button class="btn" id="send" type="submit">Ask</button></div></div></form>
+        <p class="note">My AI answers these from facts I gave it. It can get things wrong, so check anything important with me.</p>
+      </div>
     </div>
-  </section>
-  <div class="foot">Answers are generated and may occasionally be imperfect — for anything important, verify directly with Purav.</div>
+  </div>
+  </main>
 </div>
 
+<section id="fit" class="onlight"><div class="in">
+  <h2>What job are you filling?</h2>
+  <p class="lead">Choose one and this CV changes to match it.</p>
+  <div class="pick" id="pick"></div>
+  <div class="fit" id="fitOut" aria-live="polite"></div>
+</div></section>
+
+<section id="idea" class="idea"><div class="in">
+  <h2>Bring me an AI idea</h2>
+  <p class="lead">Think of an AI tool someone at your work wants. Answer six questions and I'll tell you what I'd say in the meeting.</p>
+  <div class="check"><div id="rows"></div><div class="verdict" id="verdict" aria-live="polite"></div></div>
+</div></section>
+
+<section id="tests" class="onlight"><div class="in">
+  <h2>I tried to break my own AI</h2>
+  <p class="lead" id="testLead">I wrote down the right answer before each test, then asked. Open any question to see what it said.</p>
+  <div class="tests" id="testOut"></div>
+  <p class="note">The questions, rules and raw answers are all on <a href="https://github.com/TheBeizWay/ask-purav">GitHub</a>.</p>
+</div></section>
+
+<section class="work onlight"><div class="in">
+  <h2>Where I've worked</h2>
+  <div class="jobs">
+    <div class="job"><span>2026 to now</span><p><b>Program Coordinator, ICT portfolio office</b>, federal government department. Acted as Assistant Director for part of 2026.</p></div>
+    <div class="job"><span>2024 to now</span><p><b>Data Analyst, crisis team</b>, alongside my main job. Reporting for whole-of-government responses to overseas crises.</p></div>
+    <div class="job"><span>Late 2025</span><p><b>Finance Officer</b>, on secondment for Australia's COP31 preparations.</p></div>
+    <div class="job"><span>2024 to 2025</span><p><b>Senior Auditor</b>. Data-led reviews of financial and fraud controls.</p></div>
+    <div class="job"><span>2021 to 2024</span><p><b>Finance Manager</b>, with periods as Acting EL1 leading a team of 5+.</p></div>
+    <div class="job"><span>2020 to 2021</span><p><b>Budget Officer</b>, federal government.</p></div>
+    <div class="job"><span>2019 to 2020</span><p><b>SAP Business Analyst</b>, BP.</p></div>
+    <div class="job"><span>2018 to 2019</span><p><b>Soldier</b>, Australian Army.</p></div>
+    <div class="job"><span>2016 to 2018</span><p><b>Financial Accountant</b>, VFS Global.</p></div>
+  </div>
+  <p class="quals">Chartered Accountant with a Certificate of Public Practice. Graduate of the Australian Institute of Company Directors. Bachelor of Business and Commerce, CQUniversity. First semester of a Master of Data Science, University of Canberra.</p>
+</div></section>
+
+<footer id="contact"><div class="in">
+  <h2>Now ask me in person.</h2>
+  <div class="ways"><a href="mailto:purav.mehta90@gmail.com">purav.mehta90@gmail.com</a><a href="https://www.linkedin.com/in/puravmehtaca">LinkedIn</a><a href="https://thebeizway.com.au">thebeizway.com.au</a></div>
+  <small>Canberra. These are my own views, not my employer's. I don't name internal systems here.</small>
+</div></footer>
+
 <script>
-// Same-origin Netlify Function — no URL to configure, no CORS to fight.
-const ENDPOINT = "/.netlify/functions/ask-purav";
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let QA=[],at=0,history=[],busy=false;
 
-const chipQuestions = [
-  "What's his current role?",
-  "What has he actually built with AI and automation?",
-  "Has he led people?",
-  "How does he manage AI risk?",
-  "What are his qualifications?",
-  "What's he like outside of work?"
-];
+function show(i,move){
+  at=i;const x=QA[i];
+  $('asked').textContent=x.q;
+  $('said').replaceChildren(...x.a.map(t=>el('p','',t)));
+  const s=$('std');s.hidden=false;s.replaceChildren(el('b','',x.std+'. '),x.stdText);
+  document.querySelectorAll('#qs button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  if(move&&innerWidth<=860)$('sheet').scrollIntoView({block:'start'});
+}
+function listQs(){
+  let g='';const box=$('qs');
+  QA.forEach((x,i)=>{
+    if(x.group!==g){g=x.group;box.append(el('h3','',g))}
+    const b=el('button','',x.q);b.type='button';b.onclick=()=>show(i,true);box.append(b);
+  });
+}
+$('next').onclick=()=>show((at+1)%QA.length,true);
 
-const moreQuestions = [
-  "What does he do day to day?",
-  "Is he a finance person or a technical person?",
-  "Why does he combine finance, audit and ICT governance?",
-  "What systems and tools has he used?",
-  "Is he PRINCE2 or PMP certified?",
-  "Why did he move from audit into portfolio governance?",
-  "What's his Defence background?",
-  "What does CA with a Certificate of Public Practice mean?",
-  "What is GAICD?",
-  "Can I see examples of his work?",
-  "What kind of roles is he open to?",
-  "Where is he based?",
-  "Can I speak to his referees?"
-];
+$('form').onsubmit=async e=>{
+  e.preventDefault();const q=$('own').value.trim();if(!q||busy)return;
+  busy=true;$('send').disabled=true;$('own').value='';
+  document.querySelectorAll('#qs button').forEach(b=>b.setAttribute('aria-pressed',false));
+  $('asked').textContent=q;$('said').replaceChildren(el('p','','Thinking…'));
+  const s=$('std');s.hidden=true;let a='';
+  try{
+    const r=await fetch('/.netlify/functions/ask-purav',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history})});
+    const d=await r.json();a=d.answer||'';
+    if(r.ok&&a)history=[...history,{role:'user',content:q},{role:'assistant',content:a}].slice(-4);
+  }catch(_){}
+  if(!a)a="My AI isn't answering right now. Email me instead: purav.mehta90@gmail.com";
+  $('said').replaceChildren(...a.split(/\n+/).filter(Boolean).map(t=>el('p','',t)));
+  s.hidden=false;s.replaceChildren(el('b','',"My AI said this. "),"I didn't write it word for word.");
+  busy=false;$('send').disabled=false;
+};
 
-const messagesEl = document.getElementById('messages');
-const chipsEl = document.getElementById('chips');
-const inputEl = document.getElementById('input');
-const sendBtn = document.getElementById('send');
-
-let history = [];
-let busy = false;
-
-function addMsg(role, text, cls) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + (cls || role);
-  div.textContent = text;
-  messagesEl.appendChild(div);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
-  return div;
+function roles(R){
+  const out=$('fitOut');
+  const draw=i=>{
+    const r=R[i];out.replaceChildren(el('h3','',r.head));
+    const t=el('table'),h=el('thead'),hr=el('tr'),b=el('tbody');
+    [r.asks,"Where I've done it"].forEach(x=>{const c=el('th','',x);c.scope='col';hr.append(c)});h.append(hr);
+    r.rows.forEach(([x,y])=>{const w=el('tr');w.append(el('td','',x),el('td','',y));b.append(w)});
+    t.append(h,b);const s=el('p','straight');s.append(el('strong','','Straight up: '),r.straight);
+    out.append(t,s,el('p','src',r.src));
+    document.querySelectorAll('#pick button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  };
+  R.forEach((r,i)=>{const b=el('button','',r.label);b.type='button';b.onclick=()=>{draw(i);window.history.replaceState(null,'','#job='+r.id)};$('pick').append(b)});
+  const m=location.hash.match(/^#job=(\w+)/),k=m?R.findIndex(r=>r.id===m[1]):-1;
+  draw(k<0?0:k);
 }
 
-let showMore = false;
-
-function chip(q) {
-  const b = document.createElement('button');
-  b.className = 'chip';
-  b.type = 'button';
-  b.textContent = q;
-  b.onclick = () => { if (!busy) { inputEl.value = q; ask(); } };
-  return b;
+const checks=[
+ ["Could a better web page or a direct link fix the problem?",'no',"Fix the page first. It's cheaper and it'll be ready this week."],
+ ["Is there an approved source for it to answer from?",'yes',"Agree the source. Without one, it will guess."],
+ ["Does a named person keep that source up to date?",'yes',"Name an owner. Old facts make wrong answers."],
+ ["Will it see personal details, or make decisions about people?",'no',"Get privacy and legal in the room before anyone builds."],
+ ["Can it hand over to a real person when it's stuck?",'yes',"Give people a way out. A dead end is worse than no tool."],
+ ["Have you agreed what counts as a fail before testing?",'yes',"Write the pass marks down now, before you see the results."]];
+const ans=checks.map(()=>null);
+function verdict(){
+  const v=$('verdict'),left=ans.filter(x=>x===null).length,bad=checks.filter((c,i)=>ans[i]&&ans[i]!==c[1]).map(c=>c[2]);
+  let h,p;
+  if(left===checks.length){h="Your call first.";p="Answer the questions and this fills in."}
+  else if(ans[0]==='yes'){h="Don't build it.";p="You've got a content problem, not an AI problem."}
+  else if(ans[3]==='yes'&&bad.length>1){h="Stop here for now.";p="Too much risk, and the basics aren't in place."}
+  else if(bad.length){h="Not yet.";p=left?`${left} to go, but you already have something to fix.`:"Good idea, but sort this out before you spend money."}
+  else if(left){h="So far, so good.";p=`${left} to go.`}
+  else{h="Build a small one.";p="Test it with a handful of people, keep the results, and be ready to stop. Then come back for the bigger budget."}
+  v.replaceChildren(el('h3','',h),el('p','',p));
+  if(bad.length){const u=el('ul');bad.forEach(b=>u.append(el('li','',b)));v.append(u)}
 }
+checks.forEach((c,i)=>{
+  const r=el('div','row'),y=el('div','yn'),id='c'+i,p=el('p','',c[0]);p.id=id;
+  y.setAttribute('role','group');y.setAttribute('aria-labelledby',id);
+  ['yes','no'].forEach(k=>{const b=el('button','',k==='yes'?'Yes':'No');b.type='button';b.setAttribute('aria-pressed',false);
+    b.onclick=()=>{ans[i]=k;[...y.children].forEach(z=>z.setAttribute('aria-pressed',z===b));verdict()};y.append(b)});
+  r.append(p,y);$('rows').append(r)});
+verdict();
 
-function renderChips() {
-  chipsEl.innerHTML = '';
-  chipQuestions.forEach(q => chipsEl.appendChild(chip(q)));
-  if (showMore) moreQuestions.forEach(q => chipsEl.appendChild(chip(q)));
-  const t = document.createElement('button');
-  t.className = 'chip chip-more';
-  t.type = 'button';
-  t.textContent = showMore ? 'Fewer questions' : 'More questions (' + moreQuestions.length + ')';
-  t.setAttribute('aria-expanded', String(showMore));
-  t.onclick = () => { showMore = !showMore; renderChips(); };
-  chipsEl.appendChild(t);
+function tests(T){
+  const n=k=>T.results.filter(x=>x.grade===k).length,nr=n('Not run');
+  $('testLead').textContent=`On ${T.date} I ran ${T.results.length-nr} tests on the AI you can talk to above. It passed ${n('Pass')}. I wrote down the right answer before each one. Open any question to see what it said.`;
+  $('testOut').replaceChildren(...T.results.map(x=>{const d=el('details'),s=el('summary');s.append(el('span','',x.prompt),el('span','',x.grade));d.append(s,el('p','',x.answer));return d}));
 }
-
-async function ask() {
-  const q = inputEl.value.trim();
-  if (!q || busy) return;
-  busy = true;
-  sendBtn.disabled = true;
-  inputEl.value = '';
-  addMsg('user', q);
-  if (showMore) { showMore = false; renderChips(); }
-  const thinking = addMsg('bot', 'Thinking…', 'bot thinking');
-
-  try {
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q, history: history.slice(-10) })
-    });
-    const data = await res.json();
-    thinking.textContent = data.answer || "Sorry, something went wrong — try again.";
-    thinking.classList.remove('thinking');
-    if (res.status === 429) {
-      thinking.className = 'msg error';
-    } else {
-      history.push({ role: 'user', content: q });
-      history.push({ role: 'assistant', content: data.answer });
-    }
-  } catch (e) {
-    thinking.remove();
-    addMsg('bot', "Couldn't reach the assistant right now — try again in a moment, or email purav.mehta90@gmail.com.", 'error');
-  } finally {
-    busy = false;
-    sendBtn.disabled = false;
-  }
-}
-
-sendBtn.addEventListener('click', ask);
-inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') ask(); });
-
-renderChips();
-addMsg('bot', "Hi — I can answer questions about Purav's career background: his current role, experience across finance, audit, ICT governance and AI, and his qualifications. Pick a question above, or ask your own.");
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+get('/qa.json').then(d=>{QA=d;listQs();show(0)}).catch(()=>{$('asked').textContent='Ask me anything below.'});
+get('/roles.json').then(roles).catch(()=>{});
+get('/eval/latest.json').then(tests).catch(()=>{$('testOut').append(el('p','','The latest results are on GitHub.'))});
 </script>
 </body>
 </html>
