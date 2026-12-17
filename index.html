@@ -232,8 +232,8 @@ function roles(R){
     const t=el('table'),h=el('thead'),hr=el('tr'),b=el('tbody');
     [r.asks,"Where I've done it"].forEach(x=>{const c=el('th','',x);c.scope='col';hr.append(c)});h.append(hr);
     r.rows.forEach(([x,y])=>{const w=el('tr');w.append(el('td','',x),el('td','',y));b.append(w)});
-    t.append(h,b);const s=el('p','straight');s.append(el('strong','','Straight up: '),r.straight);
-    out.append(t,s,el('p','src',r.src));
+    t.append(h,b);out.append(t);if(r.straight){const s=el('p','straight');s.append(el('strong','','Straight up: '),r.straight);out.append(s)}
+    out.append(el('p','src',r.src));
     document.querySelectorAll('#pick button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
   };
   R.forEach((r,i)=>{const b=el('button','',r.label);b.type='button';b.onclick=()=>{draw(i);window.history.replaceState(null,'','#job='+r.id)};$('pick').append(b)});
