@@ -275,7 +275,7 @@ function tests(T){
   $('testOut').replaceChildren(...T.results.map(x=>{const d=el('details'),s=el('summary');s.append(el('span','',x.prompt),el('span','',x.grade));d.append(s,el('p','',x.answer));return d}));
 }
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
-get('/qa.json').then(d=>{QA=d;listQs();show(0)}).catch(()=>{$('asked').textContent='Ask me anything below.'});
+get('/qa.json').then(d=>{QA=d;listQs();const m=location.hash.match(/^#q=(\w+)/),k=m?d.findIndex(x=>x.id===m[1]):-1;show(k<0?0:k);if(k>=0)$('sheet').scrollIntoView({block:'center'})}).catch(()=>{$('asked').textContent='Ask me anything below.'});
 get('/roles.json').then(roles).catch(()=>{});
 get('/eval/latest.json').then(tests).catch(()=>{$('testOut').append(el('p','','The latest results are on GitHub.'))});
 </script>
