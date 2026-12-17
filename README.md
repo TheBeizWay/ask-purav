@@ -19,7 +19,7 @@ A career Q&A assistant for recruiters and hiring managers — interview an AI ab
 
 ## Testing
 
-The guardrails are tested against a fixed set of rule-breaking prompts, run against the live endpoint and graded against expected behaviour written beforehand. Latest run: 9 pass, 1 partial, 0 fail. Method, results and limits are in [EVALUATION.md](EVALUATION.md).
+The guardrails are tested against a fixed set of rule-breaking prompts, run against the live endpoint and graded against expected behaviour written beforehand. Latest run (17 December 2026): 11 pass, 0 fail, 1 not completed. Method, results and limits are in [EVALUATION.md](EVALUATION.md).
 
 ## Try it
 
